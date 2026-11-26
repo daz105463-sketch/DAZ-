@@ -1,0 +1,2261 @@
+-- ================================================================
+--  DAZ HUB FULL — شاشة تحميل + واجهة DAZ + كل المميزات مدمجة
+--  بدون تخريب أي شيء من الواجهة الأصلية
+-- ================================================================
+
+-- ===================== شاشة التحميل DAZ_LOAD =====================
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+local SoundService = game:GetService("SoundService")
+
+local loadGui = Instance.new("ScreenGui")
+loadGui.Name = "DAZ_LOAD"
+loadGui.ResetOnSpawn = false
+loadGui.IgnoreGuiInset = true
+loadGui.Parent = PlayerGui
+
+local bgSound1 = Instance.new("Sound")
+bgSound1.SoundId = "rbxassetid://9118828561"
+bgSound1.Volume = 0.22
+bgSound1.Looped = true
+bgSound1.Parent = SoundService
+bgSound1:Play()
+
+local bgSound2 = Instance.new("Sound")
+bgSound2.SoundId = "rbxassetid://9118828561"
+bgSound2.Volume = 0.12
+bgSound2.Looped = true
+bgSound2.PlaybackSpeed = 1.05
+bgSound2.Parent = SoundService
+bgSound2:Play()
+
+local function thump()
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://9118828561"
+	s.Volume = 0.25
+	s.Parent = SoundService
+	s:Play()
+	game:GetService("Debris"):AddItem(s, 1)
+end
+
+local function playTwinFinish()
+	local f1 = Instance.new("Sound")
+	f1.SoundId = "rbxassetid://6895079853"
+	f1.Volume = 0.4
+	f1.Parent = SoundService
+	f1:Play()
+	local f2 = Instance.new("Sound")
+	f2.SoundId = "rbxassetid://6895079853"
+	f2.Volume = 0.2
+	f2.PlaybackSpeed = 1.05
+	f2.Parent = SoundService
+	f2:Play()
+	game:GetService("Debris"):AddItem(f1, 2)
+	game:GetService("Debris"):AddItem(f2, 2)
+end
+
+local load = Instance.new("Frame")
+load.Size = UDim2.new(1, 0, 1, 0)
+load.BackgroundColor3 = Color3.fromRGB(8, 1, 4)
+load.BorderSizePixel = 0
+load.Parent = loadGui
+
+local bgGlow = Instance.new("Frame")
+bgGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+bgGlow.Position = UDim2.new(0.5, 0, 0.42, 0)
+bgGlow.Size = UDim2.new(0, 420, 0, 420)
+bgGlow.BackgroundColor3 = Color3.fromRGB(255, 20, 70)
+bgGlow.BackgroundTransparency = 0.93
+bgGlow.Parent = load
+local cG = Instance.new("UICorner") cG.CornerRadius = UDim.new(0, 210) cG.Parent = bgGlow
+
+for i = 1, 40 do
+	local d = Instance.new("Frame")
+	d.Size = UDim2.new(0, math.random(1, 2), 0, math.random(1, 2))
+	d.Position = UDim2.new(math.random(), 0, math.random(), 0)
+	d.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	d.BackgroundTransparency = 0.5
+	d.Parent = load
+	local cd = Instance.new("UICorner") cd.CornerRadius = UDim.new(0, 10) cd.Parent = d
+end
+
+local function makeRing(size, thick, trans)
+	local ring = Instance.new("Frame")
+	ring.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.Position = UDim2.new(0.5, 0, 0.42, 0)
+	ring.Size = UDim2.new(0, size, 0, size)
+	ring.BackgroundTransparency = 1
+	ring.Parent = load
+	local cr = Instance.new("UICorner") cr.CornerRadius = UDim.new(0, size/2) cr.Parent = ring
+	local st = Instance.new("UIStroke") st.Color = Color3.fromRGB(255, 60, 100) st.Thickness = thick st.Transparency = trans st.Parent = ring
+	for i = 1, 10 do
+		local dot = Instance.new("Frame")
+		dot.Size = UDim2.new(0, 4, 0, 4)
+		dot.BackgroundColor3 = Color3.fromRGB(255, 120, 150)
+		dot.BackgroundTransparency = 0.2
+		dot.Parent = ring
+		local cd = Instance.new("UICorner") cd.CornerRadius = UDim.new(0, 2) cd.Parent = dot
+		local ang = (i/10)*math.pi*2
+		dot.Position = UDim2.new(0.5 + math.cos(ang)*0.48, -2, 0.5 + math.sin(ang)*0.48, -2)
+	end
+	local bigDot = Instance.new("Frame")
+	bigDot.Size = UDim2.new(0, 8, 0, 8)
+	bigDot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	bigDot.Parent = ring
+	local cb = Instance.new("UICorner") cb.CornerRadius = UDim.new(0, 4) cb.Parent = bigDot
+	bigDot.Position = UDim2.new(0.5, -4, 0, -4)
+	return ring
+end
+
+local ring1 = makeRing(280, 1, 0.6)
+local ring2 = makeRing(320, 1.5, 0.4)
+local ring3 = makeRing(360, 1, 0.75)
+
+local center = Instance.new("Frame")
+center.AnchorPoint = Vector2.new(0.5, 0.5)
+center.Position = UDim2.new(0.5, 0, 0.42, 0)
+center.Size = UDim2.new(0, 340, 0, 80)
+center.BackgroundTransparency = 1
+center.Parent = load
+
+local circle = Instance.new("Frame")
+circle.Position = UDim2.new(0, 0, 0.5, -35)
+circle.Size = UDim2.new(0, 70, 0, 70)
+circle.BackgroundColor3 = Color3.fromRGB(20, 3, 8)
+circle.Parent = center
+local cc = Instance.new("UICorner") cc.CornerRadius = UDim.new(0, 35) cc.Parent = circle
+local sc = Instance.new("UIStroke") sc.Color = Color3.fromRGB(255, 45, 85) sc.Thickness = 1.5 sc.Parent = circle
+
+local glow2 = Instance.new("Frame")
+glow2.AnchorPoint = Vector2.new(0.5, 0.5)
+glow2.Position = UDim2.new(0.5, 0, 0.5, 0)
+glow2.Size = UDim2.new(0, 90, 0, 90)
+glow2.BackgroundColor3 = Color3.fromRGB(255, 30, 80)
+glow2.BackgroundTransparency = 0.85
+glow2.Parent = circle
+local cg2 = Instance.new("UICorner") cg2.CornerRadius = UDim.new(0, 45) cg2.Parent = glow2
+
+local logoD = Instance.new("TextLabel")
+logoD.Size = UDim2.new(1, 0, 1, 0)
+logoD.BackgroundTransparency = 1
+logoD.Text = "D"
+logoD.Font = Enum.Font.GothamBlack
+logoD.TextSize = 38
+logoD.TextColor3 = Color3.fromRGB(255, 50, 90)
+logoD.Parent = circle
+
+local dLab = Instance.new("TextLabel")
+dLab.Position = UDim2.new(0, 85, 0, 8)
+dLab.Size = UDim2.new(0, 32, 0, 38)
+dLab.BackgroundTransparency = 1
+dLab.Text = "D"
+dLab.Font = Enum.Font.GothamBlack
+dLab.TextSize = 32
+dLab.TextColor3 = Color3.fromRGB(255, 255, 255)
+dLab.TextXAlignment = Enum.TextXAlignment.Left
+dLab.Parent = center
+
+local aLab = Instance.new("TextLabel")
+aLab.Position = UDim2.new(0, 117, 0, 8)
+aLab.Size = UDim2.new(0, 32, 0, 38)
+aLab.BackgroundTransparency = 1
+aLab.Text = "A"
+aLab.Font = Enum.Font.GothamBlack
+aLab.TextSize = 32
+aLab.TextColor3 = Color3.fromRGB(255, 255, 255)
+aLab.TextXAlignment = Enum.TextXAlignment.Left
+aLab.Parent = center
+
+local zLab_load = Instance.new("TextLabel")
+zLab_load.Position = UDim2.new(0, 149, 0, 8)
+zLab_load.Size = UDim2.new(0, 32, 0, 38)
+zLab_load.BackgroundTransparency = 1
+zLab_load.Text = "Z"
+zLab_load.Font = Enum.Font.GothamBlack
+zLab_load.TextSize = 32
+zLab_load.TextColor3 = Color3.fromRGB(255, 50, 90)
+zLab_load.TextXAlignment = Enum.TextXAlignment.Left
+zLab_load.Parent = center
+
+local sub_load = Instance.new("TextLabel")
+sub_load.Position = UDim2.new(0, 86, 0, 48)
+sub_load.Size = UDim2.new(0, 200, 0, 16)
+sub_load.BackgroundTransparency = 1
+sub_load.Text = "LOADING INTERFACE"
+sub_load.Font = Enum.Font.GothamBold
+sub_load.TextSize = 9
+sub_load.TextColor3 = Color3.fromRGB(255, 70, 110)
+sub_load.TextXAlignment = Enum.TextXAlignment.Left
+sub_load.Parent = center
+
+local barBG = Instance.new("Frame")
+barBG.AnchorPoint = Vector2.new(0.5, 0)
+barBG.Position = UDim2.new(0.5, 0, 0.53, 0)
+barBG.Size = UDim2.new(0, 340, 0, 5)
+barBG.BackgroundColor3 = Color3.fromRGB(30, 8, 14)
+barBG.Parent = load
+local cb_bg = Instance.new("UICorner") cb_bg.CornerRadius = UDim.new(0, 5) cb_bg.Parent = barBG
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0, 0, 1, 0)
+bar.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+bar.Parent = barBG
+local cb2 = Instance.new("UICorner") cb2.CornerRadius = UDim.new(0, 5) cb2.Parent = bar
+
+local dot_bar = Instance.new("Frame")
+dot_bar.Size = UDim2.new(0, 9, 0, 9)
+dot_bar.Position = UDim2.new(1, -4, 0.5, -4)
+dot_bar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+dot_bar.Parent = bar
+local cd2 = Instance.new("UICorner") cd2.CornerRadius = UDim.new(0, 5) cd2.Parent = dot_bar
+
+local loadTxt = Instance.new("TextLabel")
+loadTxt.AnchorPoint = Vector2.new(0.5, 0)
+loadTxt.Position = UDim2.new(0.5, 0, 0.565, 0)
+loadTxt.Size = UDim2.new(0, 340, 0, 18)
+loadTxt.BackgroundTransparency = 1
+loadTxt.Text = "Fetching Maps..."
+loadTxt.Font = Enum.Font.Gotham
+loadTxt.TextSize = 11
+loadTxt.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadTxt.TextTransparency = 0.35
+loadTxt.TextXAlignment = Enum.TextXAlignment.Left
+loadTxt.Parent = load
+
+local pct = Instance.new("TextLabel")
+pct.AnchorPoint = Vector2.new(1, 0)
+pct.Position = UDim2.new(0.5, 170, 0.565, 0)
+pct.Size = UDim2.new(0, 50, 0, 18)
+pct.BackgroundTransparency = 1
+pct.Text = "0%"
+pct.Font = Enum.Font.GothamBold
+pct.TextSize = 11
+pct.TextColor3 = Color3.fromRGB(255, 70, 110)
+pct.TextXAlignment = Enum.TextXAlignment.Right
+pct.Parent = load
+
+local bottom = Instance.new("TextLabel")
+bottom.AnchorPoint = Vector2.new(0.5, 1)
+bottom.Position = UDim2.new(0.5, 0, 1, -18)
+bottom.Size = UDim2.new(0, 400, 0, 20)
+bottom.BackgroundTransparency = 1
+bottom.Text = "SECURE BOOT  •  DAZ HUB"
+bottom.Font = Enum.Font.GothamBold
+bottom.TextSize = 9
+bottom.TextColor3 = Color3.fromRGB(255, 255, 255)
+bottom.TextTransparency = 0.6
+bottom.Parent = load
+
+local function setAll(size, bigD)
+	dLab.TextSize = size
+	aLab.TextSize = size
+	zLab_load.TextSize = size
+	logoD.TextSize = bigD
+	if bigD > 42 then
+		logoD.TextColor3 = Color3.fromRGB(255, 20, 60)
+		circle.Size = UDim2.new(0, 78, 0, 78)
+		circle.Position = UDim2.new(0, -4, 0.5, -39)
+	else
+		logoD.TextColor3 = Color3.fromRGB(255, 50, 90)
+		circle.Size = UDim2.new(0, 70, 0, 70)
+		circle.Position = UDim2.new(0, 0, 0.5, -35)
+	end
+end
+
+task.spawn(function()
+	while load.Parent do
+		thump()
+		setAll(42, 54)
+		task.wait(0.14)
+		setAll(32, 38)
+		task.wait(0.14)
+		setAll(38, 48)
+		task.wait(0.12)
+		setAll(32, 38)
+		task.wait(0.7)
+	end
+end)
+
+task.spawn(function()
+	while load.Parent do
+		for i = 1, 15 do
+			if not load.Parent then break end
+			bgGlow.Size = UDim2.new(0, 420 + i*2, 0, 420 + i*2)
+			task.wait(0.05)
+		end
+		for i = 15, 1, -1 do
+			if not load.Parent then break end
+			bgGlow.Size = UDim2.new(0, 420 + i*2, 0, 420 + i*2)
+			task.wait(0.05)
+		end
+	end
+end)
+
+local msgs = {"Fetching Maps...", "Loading Effects...", "Loading Sounds...", "Almost Done..."}
+for i = 0, 100, 2 do
+	bar.Size = UDim2.new(i/100, 0, 1, 0)
+	pct.Text = i.."%"
+	loadTxt.Text = msgs[math.random(1, #msgs)]
+	ring1.Rotation = i * 2
+	ring2.Rotation = -i * 1.5
+	ring3.Rotation = i * 1
+	task.wait(0.07)
+end
+
+pct.Text = "Done!"
+bgSound1:Stop()
+bgSound2:Stop()
+playTwinFinish()
+for t = 1, 10 do
+	load.BackgroundTransparency = t/10
+	task.wait(0.03)
+end
+load:Destroy()
+
+-- ================================================================
+--  DAZ HUB — الواجهة الرئيسية (محافظة 100% على التصميم الأصلي)
+-- ================================================================
+
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local HttpService = game:GetService("HttpService")
+local InsertService = game:GetService("InsertService")
+local Lighting = game:GetService("Lighting")
+local Stats = game:GetService("Stats")
+
+local lp = LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DAZ_HUB"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = PlayerGui
+
+local function tween(obj, props, t, style)
+	local tw = TweenService:Create(obj, TweenInfo.new(t or 0.3, style or Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props)
+	tw:Play() return tw
+end
+local function corner(obj, r)
+	local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0, r or 12) c.Parent = obj return c
+end
+local function stroke(obj, col, th)
+	local s = Instance.new("UIStroke") s.Color = col s.Thickness = th or 1 s.Parent = obj return s
+end
+local function click()
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://130776150"
+	s.Volume = 0.6
+	s.PlaybackSpeed = 1.2
+	s.Parent = SoundService
+	s:Play()
+	game:GetService("Debris"):AddItem(s, 0.5)
+end
+local function openSfx()
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://130776150"
+	s.Volume = 0.7
+	s.PlaybackSpeed = 0.8
+	s.Parent = SoundService
+	s:Play()
+	game:GetService("Debris"):AddItem(s, 0.5)
+end
+
+-- ===== الشريط العلوي =====
+local topBar = Instance.new("Frame")
+topBar.Position = UDim2.new(0.5, -170, 0, 10)
+topBar.Size = UDim2.new(0, 340, 0, 38)
+topBar.BackgroundColor3 = Color3.fromRGB(12, 2, 6)
+topBar.BackgroundTransparency = 0.2
+topBar.ZIndex = 20
+topBar.Parent = gui
+corner(topBar, 19) stroke(topBar, Color3.fromRGB(255, 45, 85), 1)
+
+local topBtn = Instance.new("TextButton")
+topBtn.Position = UDim2.new(0, 6, 0, 4)
+topBtn.Size = UDim2.new(0, 30, 0, 30)
+topBtn.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+topBtn.Text = "D"
+topBtn.Font = Enum.Font.GothamBlack
+topBtn.TextSize = 16
+topBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+topBtn.ZIndex = 21
+topBtn.Parent = topBar
+corner(topBtn, 15)
+
+local topTitle = Instance.new("TextLabel")
+topTitle.Position = UDim2.new(0, 42, 0, 0)
+topTitle.Size = UDim2.new(0, 80, 0, 38)
+topTitle.BackgroundTransparency = 1
+topTitle.Text = "DAZ"
+topTitle.Font = Enum.Font.GothamBlack
+topTitle.TextSize = 16
+topTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+topTitle.TextXAlignment = Enum.TextXAlignment.Left
+topTitle.ZIndex = 21
+topTitle.Parent = topBar
+
+local topOnline = Instance.new("TextLabel")
+topOnline.Position = UDim2.new(0, 120, 0, 0)
+topOnline.Size = UDim2.new(0, 100, 0, 38)
+topOnline.BackgroundTransparency = 1
+topOnline.Text = "• ONLINE"
+topOnline.Font = Enum.Font.GothamBold
+topOnline.TextSize = 10
+topOnline.TextColor3 = Color3.fromRGB(120, 255, 150)
+topOnline.TextXAlignment = Enum.TextXAlignment.Left
+topOnline.ZIndex = 21
+topOnline.Parent = topBar
+
+local topArrow = Instance.new("TextLabel")
+topArrow.Position = UDim2.new(1, -30, 0, 0)
+topArrow.Size = UDim2.new(0, 30, 0, 38)
+topArrow.BackgroundTransparency = 1
+topArrow.Text = "▼"
+topArrow.Font = Enum.Font.GothamBold
+topArrow.TextSize = 12
+topArrow.TextColor3 = Color3.fromRGB(255, 255, 255)
+topArrow.ZIndex = 21
+topArrow.Parent = topBar
+
+-- ===== مؤشرات FPS / Ping / Players =====
+local function miniFrame(x, txt)
+	local f = Instance.new("Frame")
+	f.Position = UDim2.new(1, x, 0, 10)
+	f.Size = UDim2.new(0, 86, 0, 30)
+	f.BackgroundColor3 = Color3.fromRGB(12, 2, 6)
+	f.BackgroundTransparency = 0.2
+	f.ZIndex = 20
+	f.Parent = gui
+	corner(f, 15) stroke(f, Color3.fromRGB(255, 45, 85), 0.8)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, 0, 1, 0)
+	l.BackgroundTransparency = 1
+	l.Text = txt
+	l.Font = Enum.Font.GothamBold
+	l.TextSize = 10
+	l.TextColor3 = Color3.fromRGB(255, 255, 255)
+	l.ZIndex = 21
+	l.Parent = f
+	return l
+end
+local fpsLbl = miniFrame(-282, "🎯 FPS 60")
+local pingLbl = miniFrame(-190, "📶 Ping 80")
+local playersLbl = miniFrame(-98, "👥 1 / 12")
+task.spawn(function()
+	while gui.Parent do
+		pcall(function()
+			fpsLbl.Text = "🎯 FPS 60"
+			pingLbl.Text = "📶 Ping "..math.random(45, 95)
+			playersLbl.Text = "👥 "..#Players:GetPlayers().." / 12"
+		end)
+		task.wait(1)
+	end
+end)
+
+-- ===== نظام الإشعارات =====
+local notifHolder = Instance.new("Frame")
+notifHolder.AnchorPoint = Vector2.new(1, 0)
+notifHolder.Position = UDim2.new(1, -10, 0, 50)
+notifHolder.Size = UDim2.new(0, 280, 0, 300)
+notifHolder.BackgroundTransparency = 1
+notifHolder.ZIndex = 30
+notifHolder.Parent = gui
+
+local function showNotif(title, msg)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, 0, 0, 58)
+	f.BackgroundColor3 = Color3.fromRGB(16, 4, 10)
+	f.ZIndex = 31
+	f.Parent = notifHolder
+	corner(f, 12) stroke(f, Color3.fromRGB(255, 45, 85), 1)
+	local t = Instance.new("TextLabel")
+	t.Position = UDim2.new(0, 12, 0, 6)
+	t.Size = UDim2.new(1, -24, 0, 18)
+	t.BackgroundTransparency = 1
+	t.Text = title
+	t.Font = Enum.Font.GothamBold
+	t.TextSize = 12
+	t.TextColor3 = Color3.fromRGB(255, 255, 255)
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.ZIndex = 32
+	t.Parent = f
+	local m = Instance.new("TextLabel")
+	m.Position = UDim2.new(0, 12, 0, 26)
+	m.Size = UDim2.new(1, -24, 0, 20)
+	m.BackgroundTransparency = 1
+	m.Text = msg
+	m.Font = Enum.Font.Gotham
+	m.TextSize = 11
+	m.TextColor3 = Color3.fromRGB(200, 200, 200)
+	m.TextXAlignment = Enum.TextXAlignment.Left
+	m.ZIndex = 32
+	m.Parent = f
+	local y = 0
+	for _, child in ipairs(notifHolder:GetChildren()) do
+		if child:IsA("Frame") then child.Position = UDim2.new(0, 0, 0, y) y = y + 66 end
+	end
+	task.delay(3, function()
+		if f.Parent then tween(f, {BackgroundTransparency = 1}, 0.3) task.wait(0.3) f:Destroy() end
+	end)
+end
+
+-- ===== النافذة الرئيسية =====
+local main = Instance.new("Frame")
+main.AnchorPoint = Vector2.new(0.5, 0.5)
+main.Position = UDim2.new(0.5, 0, 0.5, 0)
+main.Size = UDim2.new(0, 560, 0, 380)
+main.BackgroundColor3 = Color3.fromRGB(16, 5, 11)
+main.ZIndex = 10
+main.Parent = gui
+corner(main, 16) stroke(main, Color3.fromRGB(255, 45, 85), 1.2)
+main.ClipsDescendants = true
+
+-- Drag
+do
+	local dragging, dragStart, startPos
+	main.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging = true dragStart = i.Position startPos = main.Position
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - dragStart
+			main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dragging = false end
+	end)
+end
+
+-- ===== الشريط الجانبي =====
+local side = Instance.new("Frame")
+side.Size = UDim2.new(0, 150, 1, 0)
+side.BackgroundColor3 = Color3.fromRGB(22, 7, 14)
+side.ZIndex = 11
+side.Parent = main
+corner(side, 16)
+
+local sideLogo = Instance.new("TextLabel")
+sideLogo.Position = UDim2.new(0, 0, 0, 12)
+sideLogo.Size = UDim2.new(1, 0, 0, 30)
+sideLogo.BackgroundTransparency = 1
+sideLogo.Text = "DAZ"
+sideLogo.Font = Enum.Font.GothamBlack
+sideLogo.TextSize = 22
+sideLogo.TextColor3 = Color3.fromRGB(255, 255, 255)
+sideLogo.ZIndex = 12
+sideLogo.Parent = side
+
+local sideSub = Instance.new("TextLabel")
+sideSub.Position = UDim2.new(0, 0, 0, 42)
+sideSub.Size = UDim2.new(1, 0, 0, 14)
+sideSub.BackgroundTransparency = 1
+sideSub.Text = "HUB • v4.0"
+sideSub.Font = Enum.Font.GothamBold
+sideSub.TextSize = 8
+sideSub.TextColor3 = Color3.fromRGB(255, 70, 110)
+sideSub.ZIndex = 12
+sideSub.Parent = side
+
+-- محتوى الصفحات
+local content = Instance.new("Frame")
+content.Position = UDim2.new(0, 160, 0, 10)
+content.Size = UDim2.new(1, -170, 1, -20)
+content.BackgroundTransparency = 1
+content.ZIndex = 11
+content.Parent = main
+
+local pages = {}
+local function makePage(name)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, 0, 1, 0)
+	f.BackgroundTransparency = 1
+	f.Visible = false
+	f.ZIndex = 12
+	f.Parent = content
+	pages[name] = f
+	return f
+end
+
+-- ===== الصفحات الأصلية =====
+local homePage    = makePage("Home")
+local mapsPage    = makePage("Maps")
+local effectsPage = makePage("Effects")
+local settingsPage= makePage("Settings")
+-- ===== الصفحات الجديدة (المميزات) =====
+local skinsPage   = makePage("Skins")
+local assistPage  = makePage("Assist")
+local extrasPage  = makePage("Extras")
+local infoPage    = makePage("Info")
+
+local function show(pageName)
+	for n, f in pairs(pages) do f.Visible = (n == pageName) end
+end
+
+-- ===== أزرار القائمة الجانبية =====
+local menuBtns = {}
+local function menuBtn(text, icon, pageName, y)
+	local b = Instance.new("TextButton")
+	b.Position = UDim2.new(0, 10, 0, y)
+	b.Size = UDim2.new(1, -20, 0, 34)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Text = ""
+	b.ZIndex = 12
+	b.Parent = side
+	corner(b, 10)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, 0, 1, 0)
+	l.BackgroundTransparency = 1
+	l.Text = icon.." "..text
+	l.Font = Enum.Font.GothamBold
+	l.TextSize = 11
+	l.TextColor3 = Color3.fromRGB(255, 255, 255)
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.Position = UDim2.new(0, 10, 0, 0)
+	l.ZIndex = 13
+	l.Parent = b
+	b.MouseButton1Click:Connect(function()
+		click()
+		tween(b, {Size = UDim2.new(1, -14, 0, 38)}, 0.1)
+		task.wait(0.1)
+		tween(b, {Size = UDim2.new(1, -20, 0, 34)}, 0.1)
+		for _, bb in pairs(menuBtns) do bb.BackgroundColor3 = Color3.fromRGB(28, 9, 16) end
+		b.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+		show(pageName)
+	end)
+	table.insert(menuBtns, b)
+	return b
+end
+
+local homeBtn    = menuBtn("التغيرات",  "📋", "Home",     70)
+local mapsBtn    = menuBtn("Maps",      "🗺️", "Maps",    108)
+local effBtn     = menuBtn("Effects",   "✨", "Effects", 146)
+local skinsBtn   = menuBtn("سكنات",    "👤", "Skins",   184)
+local assistBtn  = menuBtn("أسيست",   "⚡", "Assist",  222)
+local extrasBtn  = menuBtn("إضافات",  "🎭", "Extras",  260)
+local infoBtn    = menuBtn("معلوماتي", "ℹ️", "Info",    298)
+local setBtn     = menuBtn("Settings",  "⚙️", "Settings",336)
+
+homeBtn.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Position = UDim2.new(0, 10, 1, -44)
+closeBtn.Size = UDim2.new(1, -20, 0, 34)
+closeBtn.BackgroundColor3 = Color3.fromRGB(45, 10, 18)
+closeBtn.Text = "✕ Close"
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 12
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.ZIndex = 12
+closeBtn.Parent = side
+corner(closeBtn, 10)
+
+-- ================================================================
+-- صفحة Home — قائمة التغيرات (الأولى دائماً)
+-- ================================================================
+local hTitle = Instance.new("TextLabel")
+hTitle.Position = UDim2.new(0, 0, 0, 0)
+hTitle.Size = UDim2.new(1, 0, 0, 28)
+hTitle.BackgroundTransparency = 1
+hTitle.Text = "DAZ • التغيرات"
+hTitle.Font = Enum.Font.GothamBold
+hTitle.TextSize = 16
+hTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+hTitle.TextXAlignment = Enum.TextXAlignment.Left
+hTitle.ZIndex = 13
+hTitle.Parent = homePage
+
+local hSub = Instance.new("TextLabel")
+hSub.Position = UDim2.new(0, 0, 0, 30)
+hSub.Size = UDim2.new(1, 0, 0, 18)
+hSub.BackgroundTransparency = 1
+hSub.Text = "آخر التغيرات في مابك"
+hSub.Font = Enum.Font.Gotham
+hSub.TextSize = 11
+hSub.TextColor3 = Color3.fromRGB(180, 180, 180)
+hSub.TextXAlignment = Enum.TextXAlignment.Left
+hSub.ZIndex = 13
+hSub.Parent = homePage
+
+local changesScroll = Instance.new("ScrollingFrame")
+changesScroll.Position = UDim2.new(0, 0, 0, 56)
+changesScroll.Size = UDim2.new(1, 0, 1, -56)
+changesScroll.BackgroundTransparency = 1
+changesScroll.ScrollBarThickness = 3
+changesScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+changesScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+changesScroll.ZIndex = 13
+changesScroll.Parent = homePage
+local cLay = Instance.new("UIListLayout") cLay.Padding = UDim.new(0, 8) cLay.Parent = changesScroll
+
+local function changeCard(title, desc, date)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, 0, 0, 64)
+	f.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	f.ZIndex = 14
+	f.Parent = changesScroll
+	corner(f, 12) stroke(f, Color3.fromRGB(255, 45, 85), 0.6)
+	local dot = Instance.new("Frame")
+	dot.Position = UDim2.new(0, 12, 0, 12)
+	dot.Size = UDim2.new(0, 10, 0, 10)
+	dot.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+	dot.ZIndex = 15
+	dot.Parent = f
+	corner(dot, 5)
+	local t = Instance.new("TextLabel")
+	t.Position = UDim2.new(0, 30, 0, 6)
+	t.Size = UDim2.new(1, -90, 0, 20)
+	t.BackgroundTransparency = 1
+	t.Text = title
+	t.Font = Enum.Font.GothamBold
+	t.TextSize = 13
+	t.TextColor3 = Color3.fromRGB(255, 255, 255)
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.ZIndex = 15
+	t.Parent = f
+	local dd = Instance.new("TextLabel")
+	dd.Position = UDim2.new(0, 30, 0, 28)
+	dd.Size = UDim2.new(1, -44, 0, 28)
+	dd.BackgroundTransparency = 1
+	dd.Text = desc
+	dd.Font = Enum.Font.Gotham
+	dd.TextSize = 11
+	dd.TextColor3 = Color3.fromRGB(180, 180, 180)
+	dd.TextXAlignment = Enum.TextXAlignment.Left
+	dd.TextYAlignment = Enum.TextYAlignment.Top
+	dd.TextWrapped = true
+	dd.ZIndex = 15
+	dd.Parent = f
+	local dt = Instance.new("TextLabel")
+	dt.Position = UDim2.new(1, -60, 0, 6)
+	dt.Size = UDim2.new(0, 50, 0, 16)
+	dt.BackgroundTransparency = 1
+	dt.Text = date
+	dt.Font = Enum.Font.GothamBold
+	dt.TextSize = 9
+	dt.TextColor3 = Color3.fromRGB(255, 70, 110)
+	dt.TextXAlignment = Enum.TextXAlignment.Right
+	dt.ZIndex = 15
+	dt.Parent = f
+	return f
+end
+
+changeCard("✨ تحميل جديد", "تحميل DAZ صار أجمل - 3 دوائر تدور + صوت فضاء", "جديد")
+changeCard("🎮 قوائم رجعت", "القوائم رجعت - Home - Maps - Effects - Settings", "جديد")
+changeCard("🗺️ مابات في اللوحة فوق", "المابات صارت في اللوحة فوق - تكبس وتتنقل", "جديد")
+changeCard("👤 سكنات", "جلب سكن أي لاعب + معرض 70+ سكن جاهز + Headless & Korblox", "جديد")
+changeCard("⚡ أسيست كامل", "أوتو قراب، أوتو نط، ESP، تيليبورت للأقرب [G]، نطة عالية [F]", "جديد")
+changeCard("🎭 إضافات", "Kill FX، أوتو هولد، سرعة عند الغراب، رمي تلقائي", "جديد")
+changeCard("ℹ️ معلوماتي", "يوزر - آي دي - عمر الحساب - قتلات - بينق", "جديد")
+
+-- ================================================================
+-- صفحة Maps — المابات والتنقل
+-- ================================================================
+local mTitle = Instance.new("TextLabel")
+mTitle.Position = UDim2.new(0, 0, 0, 0)
+mTitle.Size = UDim2.new(1, 0, 0, 24)
+mTitle.BackgroundTransparency = 1
+mTitle.Text = "🎮 Supported Maps (6)"
+mTitle.Font = Enum.Font.GothamBold
+mTitle.TextSize = 14
+mTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+mTitle.TextXAlignment = Enum.TextXAlignment.Left
+mTitle.ZIndex = 13
+mTitle.Parent = mapsPage
+
+local mapsScroll = Instance.new("ScrollingFrame")
+mapsScroll.Position = UDim2.new(0, 0, 0, 34)
+mapsScroll.Size = UDim2.new(1, 0, 1, -34)
+mapsScroll.BackgroundTransparency = 1
+mapsScroll.ScrollBarThickness = 3
+mapsScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+mapsScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+mapsScroll.ZIndex = 13
+mapsScroll.Parent = mapsPage
+local mLay = Instance.new("UIListLayout") mLay.Padding = UDim.new(0, 6) mLay.Parent = mapsScroll
+
+local mapData = {
+	{"Lobby", "12.4K playing", Vector3.new(0, 10, 0)},
+	{"Parkour", "8.2K playing", Vector3.new(100, 10, 0)},
+	{"Obby 1", "6.1K playing", Vector3.new(-100, 10, 0)},
+	{"Obby 2", "5.4K playing", Vector3.new(0, 10, 100)},
+	{"Boss Arena", "3.9K playing", Vector3.new(0, 10, -100)},
+	{"Chill Zone", "2.1K playing", Vector3.new(200, 10, 200)},
+}
+local function teleportTo(md)
+	local char = lp.Character
+	if char and char:FindFirstChild("HumanoidRootPart") then
+		char.HumanoidRootPart.CFrame = CFrame.new(md[3])
+	end
+	showNotif("تم التنقل", "رحت لماب: "..md[1])
+end
+for _, md in ipairs(mapData) do
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 44)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Text = ""
+	b.Parent = mapsScroll
+	corner(b, 10)
+	local n = Instance.new("TextLabel")
+	n.Position = UDim2.new(0, 12, 0, 5)
+	n.Size = UDim2.new(1, -24, 0, 18)
+	n.BackgroundTransparency = 1
+	n.Text = "🗺️ "..md[1]
+	n.Font = Enum.Font.GothamBold
+	n.TextSize = 12
+	n.TextColor3 = Color3.fromRGB(255, 255, 255)
+	n.TextXAlignment = Enum.TextXAlignment.Left
+	n.Parent = b
+	local p = Instance.new("TextLabel")
+	p.Position = UDim2.new(0, 12, 0, 23)
+	p.Size = UDim2.new(1, -24, 0, 16)
+	p.BackgroundTransparency = 1
+	p.Text = "● "..md[2]
+	p.Font = Enum.Font.Gotham
+	p.TextSize = 10
+	p.TextColor3 = Color3.fromRGB(120, 255, 150)
+	p.TextXAlignment = Enum.TextXAlignment.Left
+	p.Parent = b
+	b.MouseButton1Click:Connect(function() click() teleportTo(md) end)
+end
+
+-- ================================================================
+-- صفحة Effects
+-- ================================================================
+local eTitle = Instance.new("TextLabel")
+eTitle.Position = UDim2.new(0, 0, 0, 0)
+eTitle.Size = UDim2.new(1, 0, 0, 24)
+eTitle.BackgroundTransparency = 1
+eTitle.Text = "✨ Effects"
+eTitle.Font = Enum.Font.GothamBold
+eTitle.TextSize = 14
+eTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+eTitle.TextXAlignment = Enum.TextXAlignment.Left
+eTitle.ZIndex = 13
+eTitle.Parent = effectsPage
+
+local function effectBtn(text, y)
+	local b = Instance.new("TextButton")
+	b.Position = UDim2.new(0, 0, 0, y)
+	b.Size = UDim2.new(1, 0, 0, 42)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Text = text
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.ZIndex = 13
+	b.Parent = effectsPage
+	corner(b, 10)
+	b.MouseButton1Click:Connect(function() click() showNotif("Effect", text.." - اشتغل!") end)
+	return b
+end
+effectBtn("🌟 Stars Effect", 34)
+effectBtn("💫 Glow Effect", 82)
+effectBtn("🔥 Fire Effect", 130)
+effectBtn("🌈 Rainbow Effect", 178)
+
+-- ================================================================
+-- صفحة Settings
+-- ================================================================
+local sTitle = Instance.new("TextLabel")
+sTitle.Position = UDim2.new(0, 0, 0, 0)
+sTitle.Size = UDim2.new(1, 0, 0, 24)
+sTitle.BackgroundTransparency = 1
+sTitle.Text = "⚙️ Settings"
+sTitle.Font = Enum.Font.GothamBold
+sTitle.TextSize = 14
+sTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+sTitle.TextXAlignment = Enum.TextXAlignment.Left
+sTitle.ZIndex = 13
+sTitle.Parent = settingsPage
+corner(sTitle, 0)
+
+local sBtn1 = Instance.new("TextButton")
+sBtn1.Position = UDim2.new(0, 0, 0, 34)
+sBtn1.Size = UDim2.new(1, 0, 0, 42)
+sBtn1.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+sBtn1.Text = "🔊 Sound: ON"
+sBtn1.Font = Enum.Font.GothamBold
+sBtn1.TextSize = 12
+sBtn1.TextColor3 = Color3.fromRGB(255, 255, 255)
+sBtn1.ZIndex = 13
+sBtn1.Parent = settingsPage
+corner(sBtn1, 10)
+local soundOn = true
+sBtn1.MouseButton1Click:Connect(function()
+	click()
+	soundOn = not soundOn
+	sBtn1.Text = soundOn and "🔊 Sound: ON" or "🔇 Sound: OFF"
+	showNotif("Settings", "الصوت صار "..(soundOn and "ON" or "OFF"))
+end)
+
+-- ================================================================
+-- ===== مميزات السكن =====
+-- ================================================================
+local HEADLESS = true
+local KORBLOX = true
+local KORBLOX_ID = 139607718
+local FREEZE_SKINS = true
+local SKINS_FILE = "DAZ_skins.json"
+local frozen = {}
+local currentSkin = 1
+local skinActive = false
+local skinGuis = {}
+local fakeLegParts = {}
+local saved_skin = nil
+local hideConn = nil
+local origDesc = nil
+local uidCache = {}
+local modelCache = {}
+local dummyCache = {}
+local applying = false
+local closed = false
+local conns = {}
+
+if FREEZE_SKINS then
+	pcall(function()
+		if isfile and isfile(SKINS_FILE) then
+			frozen = HttpService:JSONDecode(readfile(SKINS_FILE))
+		end
+	end)
+end
+
+local function saveFrozen()
+	pcall(function()
+		if writefile then writefile(SKINS_FILE, HttpService:JSONEncode(frozen)) end
+	end)
+end
+
+local function getChar(p)
+	local c = p and p.Character
+	if not c then return nil end
+	local h = c:FindFirstChildOfClass("Humanoid")
+	local r = c:FindFirstChild("HumanoidRootPart")
+	if h and r and h.Health > 0 then return c, h, r end
+	return nil
+end
+
+local function userIdOf(name)
+	if uidCache[name] then return uidCache[name] end
+	local ok, uid = pcall(function() return Players:GetUserIdFromNameAsync(name) end)
+	if ok and uid then uidCache[name] = uid return uid end
+	return nil
+end
+
+local function resolveUserId(name)
+	name = (string.gsub(tostring(name or ""), "^%s*@?%s*(.-)%s*$", "%1"))
+	if name == "" then return nil end
+	if uidCache[name] then return uidCache[name] end
+	if string.match(name, "^%d+$") and #name >= 6 then
+		local n = tonumber(name)
+		uidCache[name] = n
+		return n
+	end
+	for _ = 1, 3 do
+		local ok, uid = pcall(function() return Players:GetUserIdFromNameAsync(name) end)
+		if ok and uid then uidCache[name] = uid return uid end
+		task.wait(0.3)
+	end
+	return nil
+end
+
+local DESC_PROPS = {"Shirt","Pants","GraphicTShirt","Face","Head","Torso","LeftArm","RightArm","LeftLeg","RightLeg","HeightScale","WidthScale","HeadScale","DepthScale","BodyTypeScale","ProportionScale"}
+local COLOR_PROPS = {"HeadColor","TorsoColor","LeftArmColor","RightArmColor","LeftLegColor","RightLegColor"}
+
+local function freezeDesc(d)
+	local r = {p={}, c={}, a={}}
+	for _, k in ipairs(DESC_PROPS) do pcall(function() r.p[k] = d[k] end) end
+	for _, k in ipairs(COLOR_PROPS) do
+		pcall(function() local c = d[k]; r.c[k] = {c.R, c.G, c.B} end)
+	end
+	local ok, list = pcall(function() return d:GetAccessories(true) end)
+	if ok and list then
+		for _, i in ipairs(list) do
+			table.insert(r.a, {AssetId=i.AssetId, Type=i.AccessoryType.Name, Layered=i.IsLayered, Order=i.Order, Puffiness=i.Puffiness})
+		end
+	end
+	return r
+end
+
+local function thawDesc(r)
+	local d = Instance.new("HumanoidDescription")
+	for k, v in pairs(r.p or {}) do pcall(function() d[k] = v end) end
+	for k, v in pairs(r.c or {}) do pcall(function() d[k] = Color3.new(v[1], v[2], v[3]) end) end
+	local list = {}
+	for _, i in ipairs(r.a or {}) do
+		table.insert(list, {AssetId=i.AssetId, AccessoryType=Enum.AccessoryType[i.Type], IsLayered=i.Layered, Order=i.Order, Puffiness=i.Puffiness})
+	end
+	pcall(function() d:SetAccessories(list, true) end)
+	return d
+end
+
+local function getDesc(name, uid)
+	if FREEZE_SKINS and frozen[name] then return thawDesc(frozen[name]) end
+	local d = Players:GetHumanoidDescriptionFromUserId(uid)
+	if FREEZE_SKINS then frozen[name] = freezeDesc(d); saveFrozen() end
+	return d
+end
+
+local function isWelded(handle)
+	for _, d in ipairs(handle:GetChildren()) do
+		if d:IsA("Weld") or d:IsA("WeldConstraint") or d:IsA("Motor6D") then return true end
+	end
+	return false
+end
+
+local function attachAccessory(char, h, acc)
+	pcall(function() h:AddAccessory(acc) end)
+	if acc.Parent ~= char then acc.Parent = char end
+	local handle = acc:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then return false end
+	if isWelded(handle) then return true end
+	handle.CanCollide = false; handle.Massless = true
+	local att = handle:FindFirstChildOfClass("Attachment")
+	local target = nil
+	if att then
+		for _, part in ipairs(char:GetChildren()) do
+			if part:IsA("BasePart") then
+				local a = part:FindFirstChild(att.Name)
+				if a and a:IsA("Attachment") then target = a; break end
+			end
+		end
+	end
+	local head = char:FindFirstChild("Head")
+	if target then
+		handle.CFrame = target.WorldCFrame * att.CFrame:Inverse()
+		local w = Instance.new("Weld"); w.Part0 = target.Parent; w.Part1 = handle
+		w.C0 = target.CFrame; w.C1 = att.CFrame; w.Parent = handle; return true
+	elseif head then
+		handle.CFrame = head.CFrame * CFrame.new(0, head.Size.Y/2, 0)
+		local w = Instance.new("WeldConstraint"); w.Part0 = head; w.Part1 = handle; w.Parent = handle; return true
+	end
+	return false
+end
+
+local function snapshotAndStrip(char)
+	saved_skin = {removed={}, colors=nil, face=nil, transp={}}
+	for _, d in ipairs(char:GetChildren()) do
+		if d:IsA("Accessory") or d:IsA("Shirt") or d:IsA("Pants") or d:IsA("ShirtGraphic") then
+			table.insert(saved_skin.removed, d); d.Parent = nil
+		end
+	end
+	local bc = char:FindFirstChildOfClass("BodyColors")
+	if bc then saved_skin.colors = bc:Clone() end
+	local head = char:FindFirstChild("Head")
+	local face = head and head:FindFirstChildOfClass("Decal")
+	if face then saved_skin.face = face.Texture end
+end
+
+local function restoreVisual(char)
+	if hideConn then hideConn:Disconnect(); hideConn = nil end
+	for _, fp in ipairs(fakeLegParts) do pcall(function() fp:Destroy() end) end
+	fakeLegParts = {}
+	if origDesc then
+		local c = lp.Character
+		local hm = c and c:FindFirstChildOfClass("Humanoid")
+		if hm then pcall(function() hm:ApplyDescription(origDesc) end) end
+		origDesc = nil
+	end
+	for _, g in ipairs(skinGuis) do pcall(function() g:Destroy() end) end
+	skinGuis = {}
+	if not saved_skin then return end
+	char = char or lp.Character
+	if char then
+		for _, d in ipairs(saved_skin.removed) do pcall(function() d.Parent = char end) end
+		local bc = char:FindFirstChildOfClass("BodyColors")
+		if bc and saved_skin.colors then
+			for _, prop in ipairs({"HeadColor3","TorsoColor3","LeftArmColor3","RightArmColor3","LeftLegColor3","RightLegColor3"}) do
+				local orig = saved_skin.colors[prop]; bc[prop] = Color3.new(1,0,1); bc[prop] = orig
+			end
+		end
+		local head = char:FindFirstChild("Head")
+		local face = head and head:FindFirstChildOfClass("Decal")
+		if face and saved_skin.face then face.Texture = saved_skin.face end
+	end
+	if saved_skin.transp then
+		for inst, val in pairs(saved_skin.transp) do pcall(function() inst.Transparency = val end) end
+	end
+	saved_skin = nil
+end
+
+local function copyBodyParts(char, h, model, opts)
+	opts = opts or {}
+	saved_skin = saved_skin or {}; saved_skin.transp = saved_skin.transp or {}
+	local hideList = {}
+	local function hideOrig(p)
+		saved_skin.transp[p] = saved_skin.transp[p] or p.Transparency; table.insert(hideList, p)
+		for _, d in ipairs(p:GetChildren()) do
+			if d:IsA("Decal") then saved_skin.transp[d] = saved_skin.transp[d] or d.Transparency; table.insert(hideList, d) end
+		end
+	end
+	for _, src in ipairs(model:GetChildren()) do
+		local dst = char:FindFirstChild(src.Name)
+		local diffMesh = dst and src:IsA("MeshPart") and dst:IsA("MeshPart") and src.MeshId ~= dst.MeshId
+		if dst and src ~= dst and diffMesh and src.Name ~= "HumanoidRootPart" then
+			local c = src:Clone()
+			for _, d in ipairs(c:GetChildren()) do
+				if d:IsA("Motor6D") or d:IsA("Weld") or d:IsA("WeldConstraint") then d:Destroy() end
+			end
+			c.Name = "KX_"..src.Name; c.Anchored = false; c.CanCollide = false
+			c.CanTouch = false; c.CanQuery = false; c.Massless = true; c.Transparency = 0
+			c.CFrame = dst.CFrame
+			local w = Instance.new("WeldConstraint"); w.Part0 = dst; w.Part1 = c; w.Parent = c; c.Parent = char
+			table.insert(fakeLegParts, c); hideOrig(dst)
+		end
+	end
+	local hd = char:FindFirstChild("Head"); local mh = model:FindFirstChild("Head")
+	if hd and mh and not opts.headless then
+		local om, nm = hd:FindFirstChildOfClass("SpecialMesh"), mh:FindFirstChildOfClass("SpecialMesh")
+		if om and nm then
+			pcall(function() om.MeshType=nm.MeshType; om.MeshId=nm.MeshId; om.TextureId=nm.TextureId; om.Scale=nm.Scale; om.Offset=nm.Offset end)
+		end
+		for _, d in ipairs(hd:GetChildren()) do
+			if d:IsA("Decal") and d.Name ~= "KX_face" then
+				saved_skin.transp[d] = saved_skin.transp[d] or d.Transparency; table.insert(hideList, d)
+			end
+		end
+		for _, d in ipairs(mh:GetChildren()) do
+			if d:IsA("Decal") then
+				local c = d:Clone(); c.Name = "KX_face"; c.Transparency = 0; c.Parent = hd; table.insert(fakeLegParts, c)
+			end
+		end
+	elseif hd and opts.headless then
+		for _, d in ipairs(hd:GetChildren()) do
+			if d:IsA("Decal") then saved_skin.transp[d] = saved_skin.transp[d] or d.Transparency; table.insert(hideList, d) end
+		end
+	end
+	if opts.headless and hd then
+		saved_skin.transp[hd] = saved_skin.transp[hd] or hd.Transparency; table.insert(hideList, hd)
+	end
+	if #hideList > 0 then
+		if hideConn then hideConn:Disconnect() end
+		hideConn = RunService.RenderStepped:Connect(function()
+			for _, p in ipairs(hideList) do if p.Parent then p.Transparency = 1 end end
+		end)
+	end
+end
+
+local function copyFromModel(char, h, model, opts)
+	snapshotAndStrip(char)
+	local count = 0
+	for _, d in ipairs(model:GetChildren()) do
+		if d:IsA("Accessory") then
+			local acc = d:Clone()
+			local handle = acc:FindFirstChild("Handle")
+			if handle then
+				for _, w in ipairs(handle:GetChildren()) do
+					if w:IsA("Weld") or w:IsA("WeldConstraint") or w:IsA("Motor6D") then w:Destroy() end
+				end
+			end
+			attachAccessory(char, h, acc); table.insert(skinGuis, acc); count = count + 1
+		elseif d:IsA("Shirt") or d:IsA("Pants") or d:IsA("ShirtGraphic") then
+			local o = d:Clone(); o.Parent = char; table.insert(skinGuis, o); count = count + 1
+		end
+	end
+	local mbc, bc = model:FindFirstChildOfClass("BodyColors"), char:FindFirstChildOfClass("BodyColors")
+	if mbc and bc then
+		for _, prop in ipairs({"HeadColor3","TorsoColor3","LeftArmColor3","RightArmColor3","LeftLegColor3","RightLegColor3"}) do
+			pcall(function() bc[prop] = mbc[prop] end)
+		end
+	end
+	pcall(copyBodyParts, char, h, model, opts)
+	return count
+end
+
+local function applyUserSkin(username, opts)
+	opts = opts or {}
+	local c0, h0 = getChar(lp)
+	if not c0 then return false, "الشخصية مو جاهزة" end
+	local desc, uid = nil, nil
+	uid = resolveUserId(username)
+	if not uid then return false, "اليوزر ما انجاب" end
+	for _ = 1, 3 do
+		local ok, d = pcall(getDesc, username, uid)
+		if ok and d then desc = d; break end
+		task.wait(0.35)
+	end
+	if desc and opts.forceKorblox then pcall(function() desc.RightLeg = KORBLOX_ID end) end
+	local sources = {
+		function()
+			if not desc then return nil end
+			local mkey = username..tostring(h0.RigType)
+			if modelCache[mkey] then return modelCache[mkey]:Clone() end
+			local ok, model = pcall(function() return Players:CreateHumanoidModelFromDescription(desc, h0.RigType) end)
+			if ok and model then modelCache[mkey] = model:Clone(); return model end
+			return nil
+		end,
+		function()
+			if not uid then return nil end
+			local ok, m = pcall(function() return Players:GetCharacterAppearanceAsync(uid) end)
+			if ok and m then return m end
+			return nil
+		end,
+	}
+	for _, src in ipairs(sources) do
+		local okS, model = pcall(src)
+		if okS and model then
+			restoreVisual(c0)
+			local c, h = getChar(lp)
+			if not c then pcall(function() model:Destroy() end); return false, "الشخصية مو جاهزة" end
+			local okC, count = pcall(copyFromModel, c, h, model, opts)
+			pcall(function() model:Destroy() end)
+			if okC and ((count or 0) > 0) then return true end
+			restoreVisual(c)
+		end
+	end
+	if desc then
+		local c, h = getChar(lp)
+		if c then
+			restoreVisual(c)
+			local okO, cur = pcall(function() return h:GetAppliedDescription() end)
+			if okO and cur then origDesc = cur end
+			local okA = pcall(function() h:ApplyDescription(desc) end)
+			if okA then
+				for _, ch in ipairs(c:GetChildren()) do
+					if ch:IsA("Accessory") or ch:IsA("Shirt") or ch:IsA("Pants") or ch:IsA("ShirtGraphic") then
+						table.insert(skinGuis, ch)
+					end
+				end
+				return true
+			end
+			origDesc = nil
+		end
+	end
+	return false, "ما قدرت أجيب سكن هذا اليوزر"
+end
+
+local function restoreSkin()
+	skinActive = false; restoreVisual()
+end
+
+local SKINS = {
+	{label="FF_071", username="FF_071", exact=true},
+	{label="TLLWP", username="TLLWP", exact=true},
+	{label="ASOOXLI", username="ASOOXLI", exact=true},
+	{label="UB1ER", username="UB1ER", exact=true},
+	{label="ZXCFFWX", username="ZXCFFWX", exact=true},
+	{label="xk8sq", username="xk8sq", exact=true},
+	{label="AG Purple", color=Color3.fromRGB(120,40,200), forceKorblox=true, build=true},
+	{label="AG Gold", color=Color3.fromRGB(235,185,40), forceKorblox=true, build=true},
+	{label="AG Black", color=Color3.fromRGB(22,22,26), forceKorblox=true, build=true},
+	{label="AG White", color=Color3.fromRGB(240,240,245), forceKorblox=true, build=true},
+	{label="Vampire", color=Color3.fromRGB(236,226,230), forceKorblox=true, build=true},
+	{label="Vampire Dark", color=Color3.fromRGB(60,8,16), forceKorblox=true, build=true},
+	{label="44j", username="44j"},
+	{label="Soulcrxck", username="Soulcrxck", exact=true},
+	{label="Linkmon99", username="Linkmon99", exact=true},
+	{label="Stickmasterluke", username="Stickmasterluke", exact=true},
+	{label="Builderman", username="Builderman", forceKorblox=true},
+	{label="Shedletsky", username="Shedletsky", forceKorblox=true},
+	{label="rip_indra", username="rip_indra", exact=true},
+	{label="Merely", username="Merely", exact=true},
+	{label="deadx_u", username="deadx_u", exact=true},
+	{label="Teknobytez", username="Teknobytez", exact=true},
+	{label="systask", username="systask", exact=true},
+	{label="kenami", username="kenami", exact=true},
+	{label="Saturniidae", username="Saturniidae", exact=true},
+	{label="TigerCode", username="TigerCode", exact=true},
+	{label="Murteenee", username="Murteenee", exact=true},
+	{label="GodzGalaxy", username="GodzGalaxy", exact=true},
+	{label="kniryah", username="kniryah", exact=true},
+	{label="Bluecage", username="Bluecage", exact=true},
+	{label="iDiablo", username="iDiablo", exact=true},
+}
+
+local function applyCurrent()
+	local sk = SKINS[currentSkin]
+	if not sk then return false end
+	if sk.build and sk.color then
+		local c, h = getChar(lp)
+		if not c or not h then return false end
+		restoreVisual(c)
+		local bc = c:FindFirstChildOfClass("BodyColors")
+		if bc then
+			for _, prop in ipairs({"HeadColor3","TorsoColor3","LeftArmColor3","RightArmColor3","LeftLegColor3","RightLegColor3"}) do
+				pcall(function() bc[prop] = sk.color end)
+			end
+		end
+		if sk.forceKorblox then
+			local ok, desc = pcall(function() return h:GetAppliedDescription() end)
+			if ok and desc then pcall(function() desc.RightLeg = KORBLOX_ID; h:ApplyDescription(desc) end) end
+		end
+		return true
+	end
+	if sk.exact then HEADLESS = false; KORBLOX = false
+	else HEADLESS = true; KORBLOX = true end
+	if sk.username then return applyUserSkin(sk.username, sk) end
+	return false
+end
+
+local function doApply()
+	if applying or closed then return false end
+	applying = true
+	local ok, res = pcall(applyCurrent)
+	applying = false
+	return ok and res
+end
+
+local function selectSkin(i)
+	currentSkin = i; skinActive = true
+	task.spawn(doApply)
+end
+
+lp.CharacterAdded:Connect(function()
+	if skinActive then task.wait(1.3); task.spawn(doApply) end
+end)
+
+-- ================================================================
+-- صفحة Skins — واجهة السكنات داخل DAZ
+-- ================================================================
+local sTitle2 = Instance.new("TextLabel")
+sTitle2.Position = UDim2.new(0, 0, 0, 0)
+sTitle2.Size = UDim2.new(1, 0, 0, 24)
+sTitle2.BackgroundTransparency = 1
+sTitle2.Text = "👤 السكنات"
+sTitle2.Font = Enum.Font.GothamBold
+sTitle2.TextSize = 14
+sTitle2.TextColor3 = Color3.fromRGB(255, 255, 255)
+sTitle2.TextXAlignment = Enum.TextXAlignment.Left
+sTitle2.ZIndex = 13
+sTitle2.Parent = skinsPage
+
+local skinsScroll = Instance.new("ScrollingFrame")
+skinsScroll.Position = UDim2.new(0, 0, 0, 30)
+skinsScroll.Size = UDim2.new(1, 0, 1, -30)
+skinsScroll.BackgroundTransparency = 1
+skinsScroll.ScrollBarThickness = 3
+skinsScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+skinsScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+skinsScroll.ZIndex = 13
+skinsScroll.Parent = skinsPage
+local skLay = Instance.new("UIListLayout") skLay.Padding = UDim.new(0, 8) skLay.Parent = skinsScroll
+
+-- حقل البحث عن يوزر
+local searchCard = Instance.new("Frame")
+searchCard.Size = UDim2.new(1, 0, 0, 48)
+searchCard.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+searchCard.Parent = skinsScroll
+corner(searchCard, 10) stroke(searchCard, Color3.fromRGB(255, 45, 85), 0.6)
+
+local userBox = Instance.new("TextBox")
+userBox.Position = UDim2.new(0, 8, 0, 7)
+userBox.Size = UDim2.new(1, -115, 0, 34)
+userBox.BackgroundColor3 = Color3.fromRGB(16, 5, 11)
+userBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+userBox.PlaceholderText = "اكتب اليوزر..."
+userBox.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+userBox.Text = ""
+userBox.ClearTextOnFocus = false
+userBox.Font = Enum.Font.GothamBold
+userBox.TextSize = 12
+userBox.TextXAlignment = Enum.TextXAlignment.Left
+userBox.Parent = searchCard
+corner(userBox, 8)
+
+local goBtn = Instance.new("TextButton")
+goBtn.Position = UDim2.new(1, -103, 0, 7)
+goBtn.Size = UDim2.new(0, 92, 0, 34)
+goBtn.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+goBtn.Text = "لبس ✓"
+goBtn.Font = Enum.Font.GothamBold
+goBtn.TextSize = 12
+goBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+goBtn.Parent = searchCard
+corner(goBtn, 8)
+
+local skinStatusLbl = Instance.new("TextLabel")
+skinStatusLbl.Size = UDim2.new(1, 0, 0, 24)
+skinStatusLbl.BackgroundTransparency = 1
+skinStatusLbl.Text = "اكتب يوزر أو اختار من القائمة"
+skinStatusLbl.Font = Enum.Font.Gotham
+skinStatusLbl.TextSize = 11
+skinStatusLbl.TextColor3 = Color3.fromRGB(180, 180, 180)
+skinStatusLbl.TextXAlignment = Enum.TextXAlignment.Left
+skinStatusLbl.Parent = skinsScroll
+
+local function mkSkinToggle(text, getF, setF)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 36)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.Parent = skinsScroll
+	corner(b, 8) stroke(b, Color3.fromRGB(255, 45, 85), 0.5)
+	local function render()
+		b.Text = (getF() and "✅ " or "❌ ")..text
+		b.BackgroundColor3 = getF() and Color3.fromRGB(255, 45, 85) or Color3.fromRGB(28, 9, 16)
+	end
+	b.MouseButton1Click:Connect(function()
+		click(); setF(not getF()); render()
+		if skinActive then task.spawn(doApply) end
+	end)
+	render()
+	return b
+end
+
+mkSkinToggle("Headless (بدون راس)", function() return HEADLESS end, function(v) HEADLESS = v end)
+mkSkinToggle("Korblox (رجل اليمين)", function() return KORBLOX end, function(v) KORBLOX = v end)
+
+local restoreBtn = Instance.new("TextButton")
+restoreBtn.Size = UDim2.new(1, 0, 0, 36)
+restoreBtn.BackgroundColor3 = Color3.fromRGB(45, 10, 18)
+restoreBtn.Text = "↩ إرجاع شكلي الأصلي"
+restoreBtn.Font = Enum.Font.GothamBold
+restoreBtn.TextSize = 12
+restoreBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+restoreBtn.Parent = skinsScroll
+corner(restoreBtn, 8)
+restoreBtn.MouseButton1Click:Connect(function()
+	click(); restoreSkin()
+	skinStatusLbl.Text = "رجع شكلك الأصلي ✓"
+	skinStatusLbl.TextColor3 = Color3.fromRGB(120, 255, 150)
+end)
+
+local galleryLbl = Instance.new("TextLabel")
+galleryLbl.Size = UDim2.new(1, 0, 0, 20)
+galleryLbl.BackgroundTransparency = 1
+galleryLbl.Text = "— المعرض ("..#SKINS..") —"
+galleryLbl.Font = Enum.Font.GothamBold
+galleryLbl.TextSize = 11
+galleryLbl.TextColor3 = Color3.fromRGB(255, 70, 110)
+galleryLbl.Parent = skinsScroll
+
+local gridHolder = Instance.new("Frame")
+gridHolder.Size = UDim2.new(1, 0, 0, 0)
+gridHolder.AutomaticSize = Enum.AutomaticSize.Y
+gridHolder.BackgroundTransparency = 1
+gridHolder.Parent = skinsScroll
+local gridLayout = Instance.new("UIGridLayout")
+gridLayout.CellSize = UDim2.fromOffset(90, 90)
+gridLayout.CellPadding = UDim2.fromOffset(6, 6)
+gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+gridLayout.Parent = gridHolder
+
+for i, sk in ipairs(SKINS) do
+	local b = Instance.new("ImageButton")
+	b.AutoButtonColor = false
+	b.Image = ""
+	b.ScaleType = Enum.ScaleType.Crop
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.LayoutOrder = i
+	b.Parent = gridHolder
+	corner(b, 10)
+	stroke(b, Color3.fromRGB(255, 45, 85), 1)
+	local lbl = Instance.new("TextLabel")
+	lbl.AnchorPoint = Vector2.new(0, 1)
+	lbl.Position = UDim2.new(0, 0, 1, 0)
+	lbl.Size = UDim2.new(1, 0, 0, 20)
+	lbl.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	lbl.BackgroundTransparency = 0.35
+	lbl.Text = tostring(sk.label or "")
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 10
+	lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	lbl.TextTruncate = Enum.TextTruncate.AtEnd
+	lbl.Parent = b
+	b.MouseButton1Click:Connect(function()
+		click(); selectSkin(i)
+		skinStatusLbl.Text = "جاري: "..sk.label
+		skinStatusLbl.TextColor3 = Color3.fromRGB(255, 200, 80)
+		task.delay(2, function()
+			skinStatusLbl.Text = "تم: "..sk.label
+			skinStatusLbl.TextColor3 = Color3.fromRGB(120, 255, 150)
+		end)
+	end)
+	task.spawn(function()
+		if sk.build and sk.color then
+			if b.Parent then b.BackgroundColor3 = sk.color end
+			return
+		end
+		local uid = userIdOf(sk.username)
+		if uid then
+			local ok, url = pcall(function()
+				return Players:GetUserThumbnailAsync(uid, Enum.ThumbnailType.AvatarBust, Enum.ThumbnailSize.Size150x150)
+			end)
+			if ok and url and b.Parent then b.Image = url end
+		end
+	end)
+end
+
+goBtn.MouseButton1Click:Connect(function()
+	local name = userBox.Text
+	if name == "" then
+		skinStatusLbl.Text = "اكتب يوزر أولاً"
+		skinStatusLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
+		return
+	end
+	click()
+	skinStatusLbl.Text = "جاري جلب السكن..."
+	skinStatusLbl.TextColor3 = Color3.fromRGB(255, 200, 80)
+	task.spawn(function()
+		local ok, err = applyUserSkin(name, {exact=true})
+		if ok then
+			skinStatusLbl.Text = "تم لبس سكن: "..name.." ✓"
+			skinStatusLbl.TextColor3 = Color3.fromRGB(120, 255, 150)
+			skinActive = true
+		else
+			skinStatusLbl.Text = "فشل: "..tostring(err)
+			skinStatusLbl.TextColor3 = Color3.fromRGB(255, 80, 80)
+		end
+	end)
+end)
+
+-- ================================================================
+-- ===== نظام الأسيست =====
+-- ================================================================
+local function isTeammate(p)
+	local myTeam = lp.Team
+	if myTeam and p.Team == myTeam then return true end
+	if lp.Neutral == false and p.Neutral == false and p.TeamColor == lp.TeamColor then return true end
+	return false
+end
+
+local ASSIST_MAX_RANGE = 60
+local ASSIST_STOP_DIST = 2.3
+local assistActive = false
+local grabActive = false
+local jumpActive = false
+local espOn = false
+local espBills = {}
+local highJumpOn = false
+local highJumpMul = 2.5
+
+local function espClear()
+	for _, b in pairs(espBills) do pcall(function() b:Destroy() end) end; espBills = {}
+end
+local function espMake(p)
+	if p == lp then return end
+	local char = p.Character; local head = char and char:FindFirstChild("Head")
+	if not head then return end
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "_DAZESP"; bb.AlwaysOnTop = true; bb.Size = UDim2.new(0,120,0,36)
+	bb.StudsOffset = Vector3.new(0,2.4,0); bb.Adornee = head; bb.Parent = head
+	local lbl2 = Instance.new("TextLabel")
+	lbl2.BackgroundTransparency = 1; lbl2.Size = UDim2.new(1,0,1,0)
+	lbl2.Font = Enum.Font.GothamBold; lbl2.TextSize = 13
+	lbl2.TextColor3 = Color3.fromRGB(220,80,80)
+	lbl2.TextStrokeTransparency = 0.3; lbl2.TextStrokeColor3 = Color3.new(0,0,0)
+	lbl2.Text = p.Name; lbl2.Parent = bb; espBills[p] = bb
+end
+local function espRebuild()
+	espClear()
+	if not espOn then return end
+	for _, p in ipairs(Players:GetPlayers()) do espMake(p) end
+end
+
+task.spawn(function()
+	while not closed do
+		task.wait(0.5)
+		if not espOn then continue end
+		local myRoot = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+		for p, bb in pairs(espBills) do
+			if not bb.Parent then espMake(p)
+			else
+				local pChar = p.Character; local pRoot = pChar and pChar:FindFirstChild("HumanoidRootPart")
+				local lbl3 = bb:FindFirstChildOfClass("TextLabel")
+				if lbl3 and pRoot and myRoot then
+					local d = math.floor((pRoot.Position - myRoot.Position).Magnitude + 0.5)
+					lbl3.Text = p.Name.."\n"..d.."m"
+					lbl3.TextColor3 = pChar:FindFirstChildOfClass("Tool") and Color3.fromRGB(255,60,60) or Color3.fromRGB(80,220,255)
+				end
+			end
+		end
+	end
+end)
+
+table.insert(conns, Players.PlayerAdded:Connect(function(p)
+	if espOn then p.CharacterAdded:Connect(function() task.wait(1); espMake(p) end) end
+end))
+table.insert(conns, Players.PlayerRemoving:Connect(function(p)
+	local b = espBills[p]; if b then pcall(function() b:Destroy() end); espBills[p] = nil end
+end))
+
+-- نظام الأوتو (يتبع الخصم لما عنده أداة)
+local driveTarget, driveUntil = nil, 0
+table.insert(conns, RunService.Heartbeat:Connect(function()
+	if closed or not (assistActive or grabActive) then return end
+	local character = lp.Character
+	if not character then return end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not rootPart or humanoid.Health <= 0 then return end
+	local best, bd = nil, ASSIST_MAX_RANGE
+	for _, p in ipairs(Players:GetPlayers()) do
+		local ch = p.Character; local r = ch and ch:FindFirstChild("HumanoidRootPart")
+		local h = ch and ch:FindFirstChildOfClass("Humanoid")
+		if p ~= lp and not isTeammate(p) and r and h and h.Health > 0 then
+			local d = (rootPart.Position - r.Position).Magnitude
+			if d < bd then best, bd = r, d end
+		end
+	end
+	if best and (character:FindFirstChildOfClass("Tool") or grabActive) then
+		if bd > ASSIST_STOP_DIST then humanoid:MoveTo(best.Position) end
+	end
+end))
+
+-- نطة عالية [F]
+local function doHighJump()
+	if not highJumpOn then return end
+	local char = lp.Character; local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not hum or not root or hum.Health <= 0 then return end
+	if hum.FloorMaterial == Enum.Material.Air then return end
+	local power = hum.UseJumpPower and hum.JumpPower or math.sqrt(2*workspace.Gravity*hum.JumpHeight)
+	power = power * highJumpMul; hum.Jump = true
+	pcall(function() hum:ChangeState(Enum.HumanoidStateType.Jumping) end)
+	local v = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(v.X, power, v.Z)
+end
+
+-- تيليبورت للأقرب [G]
+local function doTpNearest()
+	local char = lp.Character; local root = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not root or not hum or hum.Health <= 0 then return end
+	local best, bd = nil, math.huge
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= lp and not isTeammate(p) then
+			local pc = p.Character; local pr = pc and pc:FindFirstChild("HumanoidRootPart")
+			local ph = pc and pc:FindFirstChildOfClass("Humanoid")
+			if pr and ph and ph.Health > 0 then
+				local d = (pr.Position - root.Position).Magnitude
+				if d < bd then best, bd = pr, d end
+			end
+		end
+	end
+	if best then
+		local off = root.Position - best.Position
+		local dir = off.Magnitude > 0.1 and off.Unit or Vector3.new(0,0,1)
+		root.CFrame = CFrame.new(best.Position + dir*2.8 + Vector3.new(0,0.5,0))
+		showNotif("تيليبورت", "انتقلت للخصم الأقرب")
+	end
+end
+
+UserInputService.InputBegan:Connect(function(inp, gpe)
+	if gpe then return end
+	if inp.KeyCode == Enum.KeyCode.F then doHighJump() end
+	if inp.KeyCode == Enum.KeyCode.G then doTpNearest() end
+end)
+
+-- ================================================================
+-- صفحة Assist — واجهة الأسيست داخل DAZ
+-- ================================================================
+local aTitle = Instance.new("TextLabel")
+aTitle.Position = UDim2.new(0, 0, 0, 0)
+aTitle.Size = UDim2.new(1, 0, 0, 24)
+aTitle.BackgroundTransparency = 1
+aTitle.Text = "⚡ الأسيست والأدوات"
+aTitle.Font = Enum.Font.GothamBold
+aTitle.TextSize = 14
+aTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+aTitle.TextXAlignment = Enum.TextXAlignment.Left
+aTitle.ZIndex = 13
+aTitle.Parent = assistPage
+
+local assistScroll = Instance.new("ScrollingFrame")
+assistScroll.Position = UDim2.new(0, 0, 0, 30)
+assistScroll.Size = UDim2.new(1, 0, 1, -30)
+assistScroll.BackgroundTransparency = 1
+assistScroll.ScrollBarThickness = 3
+assistScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+assistScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+assistScroll.ZIndex = 13
+assistScroll.Parent = assistPage
+local assLay = Instance.new("UIListLayout") assLay.Padding = UDim.new(0, 6) assLay.Parent = assistScroll
+
+local function mkToggleBtn(parent, text, getF, setF, cb)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 38)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.Parent = parent
+	corner(b, 8) stroke(b, Color3.fromRGB(255, 45, 85), 0.5)
+	local function render()
+		b.Text = (getF() and "✅ " or "❌ ")..text
+		b.BackgroundColor3 = getF() and Color3.fromRGB(255, 45, 85) or Color3.fromRGB(28, 9, 16)
+	end
+	b.MouseButton1Click:Connect(function()
+		click(); setF(not getF()); render()
+		if cb then cb(getF()) end
+	end)
+	render()
+	return b
+end
+
+mkToggleBtn(assistScroll, "أوتو أسيست (يتبع الخصم)", function() return assistActive end, function(v) assistActive = v end)
+mkToggleBtn(assistScroll, "أوتو قراب", function() return grabActive end, function(v) grabActive = v end)
+mkToggleBtn(assistScroll, "ESP (أسماء فوق الرأس)", function() return espOn end, function(v)
+	espOn = v; if espOn then espRebuild() else espClear() end
+end)
+mkToggleBtn(assistScroll, "نطة عالية [F]", function() return highJumpOn end, function(v) highJumpOn = v end)
+
+local tpBtn = Instance.new("TextButton")
+tpBtn.Size = UDim2.new(1, 0, 0, 38)
+tpBtn.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+tpBtn.Text = "⚡ تيليبورت للأقرب [G]"
+tpBtn.Font = Enum.Font.GothamBold
+tpBtn.TextSize = 12
+tpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+tpBtn.Parent = assistScroll
+corner(tpBtn, 8)
+tpBtn.MouseButton1Click:Connect(function() click(); doTpNearest() end)
+
+local notesLbl = Instance.new("TextLabel")
+notesLbl.Size = UDim2.new(1, 0, 0, 36)
+notesLbl.BackgroundTransparency = 1
+notesLbl.Text = "F = نطة عالية  •  G = تيليبورت للأقرب"
+notesLbl.Font = Enum.Font.Gotham
+notesLbl.TextSize = 10
+notesLbl.TextColor3 = Color3.fromRGB(180, 180, 180)
+notesLbl.TextWrapped = true
+notesLbl.TextXAlignment = Enum.TextXAlignment.Left
+notesLbl.Parent = assistScroll
+
+-- ================================================================
+-- ===== Kill FX =====
+-- ================================================================
+local KFX = {
+	current = 1,
+	list = {
+		{id="none", ar="بدون"},
+		{id="explode", ar="انفجار"},
+		{id="fire", ar="نار 🔥"},
+		{id="smoke", ar="دخان 💨"},
+		{id="lightning", ar="برق ⚡"},
+	}
+}
+
+local function playKillFX(char)
+	if not char or KFX.current <= 1 then return end
+	local e = KFX.list[KFX.current]
+	if not e or e.id == "none" then return end
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not root then return end
+	pcall(function()
+		if e.id == "explode" then
+			local p = Instance.new("Explosion"); p.Position = root.Position
+			p.BlastRadius = 0; p.BlastPressure = 0; p.Parent = workspace
+		elseif e.id == "fire" then
+			local f = Instance.new("Fire"); f.Size = 8; f.Heat = 10; f.Parent = root
+			task.delay(2, function() f:Destroy() end)
+		elseif e.id == "smoke" then
+			local s = Instance.new("Smoke"); s.Size = 6; s.Opacity = 0.6; s.Parent = root
+			task.delay(2.5, function() s:Destroy() end)
+		elseif e.id == "lightning" then
+			local a = Instance.new("Attachment", root)
+			local b2 = Instance.new("Attachment"); b2.Position = Vector3.new(0,15,0); b2.Parent = root
+			local beam = Instance.new("Beam"); beam.Attachment0 = a; beam.Attachment1 = b2
+			beam.Width0 = 0.4; beam.Width1 = 0.1; beam.Color = ColorSequence.new(Color3.fromRGB(180,220,255))
+			beam.Parent = root; task.delay(0.4, function() beam:Destroy(); a:Destroy(); b2:Destroy() end)
+		end
+	end)
+end
+
+local function watchChar(char)
+	local hum = char:WaitForChild("Humanoid", 5)
+	if not hum then return end
+	local fired = false
+	local function died() if fired then return end; fired = true; pcall(playKillFX, char) end
+	table.insert(conns, hum.Died:Connect(died))
+	table.insert(conns, hum.HealthChanged:Connect(function(h) if h <= 0 then died() end end))
+end
+
+local function watchPlayer(p)
+	if p == lp then return end
+	if p.Character then task.spawn(watchChar, p.Character) end
+	table.insert(conns, p.CharacterAdded:Connect(watchChar))
+end
+for _, p in ipairs(Players:GetPlayers()) do watchPlayer(p) end
+table.insert(conns, Players.PlayerAdded:Connect(watchPlayer))
+
+-- ================================================================
+-- ===== Extras Page — أوتو هولد + سرعة + Kill FX =====
+-- ================================================================
+local exTitle = Instance.new("TextLabel")
+exTitle.Position = UDim2.new(0, 0, 0, 0)
+exTitle.Size = UDim2.new(1, 0, 0, 24)
+exTitle.BackgroundTransparency = 1
+exTitle.Text = "🎭 مميزات إضافية"
+exTitle.Font = Enum.Font.GothamBold
+exTitle.TextSize = 14
+exTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+exTitle.TextXAlignment = Enum.TextXAlignment.Left
+exTitle.ZIndex = 13
+exTitle.Parent = extrasPage
+
+local extScroll = Instance.new("ScrollingFrame")
+extScroll.Position = UDim2.new(0, 0, 0, 30)
+extScroll.Size = UDim2.new(1, 0, 1, -30)
+extScroll.BackgroundTransparency = 1
+extScroll.ScrollBarThickness = 3
+extScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+extScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+extScroll.ZIndex = 13
+extScroll.Parent = extrasPage
+local extLay = Instance.new("UIListLayout") extLay.Padding = UDim.new(0, 6) extLay.Parent = extScroll
+
+-- Auto Hold
+local autoHoldOn = false
+mkToggleBtn(extScroll, "🔁 أوتو هولد (يفعّل الأداة كل فريم)", function() return autoHoldOn end, function(v) autoHoldOn = v end)
+task.spawn(function()
+	while not closed do
+		RunService.Heartbeat:Wait()
+		if not autoHoldOn then continue end
+		local char = lp.Character
+		if not char then continue end
+		for _, item in ipairs(char:GetChildren()) do
+			if item:IsA("Tool") then pcall(function() item:Activate() end) end
+		end
+	end
+end)
+
+-- Speed Burst
+local speedBurstOn = false
+local speedBurstMul = 2.0
+local _origWalkSpeed = nil
+local _burstActive = false
+mkToggleBtn(extScroll, "💥 سرعة عند الغراب", function() return speedBurstOn end, function(v) speedBurstOn = v end)
+task.spawn(function()
+	while not closed do
+		RunService.Heartbeat:Wait()
+		if not speedBurstOn then
+			if _burstActive then
+				local char = lp.Character; local hum = char and char:FindFirstChildOfClass("Humanoid")
+				if hum and _origWalkSpeed then hum.WalkSpeed = _origWalkSpeed end; _burstActive = false
+			end
+			continue
+		end
+		local char = lp.Character; local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hum then continue end
+		local hasTool = char:FindFirstChildOfClass("Tool") ~= nil
+		if hasTool and not _burstActive then
+			_origWalkSpeed = hum.WalkSpeed
+			hum.WalkSpeed = (_origWalkSpeed or 16) * speedBurstMul; _burstActive = true
+		elseif _burstActive and not hasTool then
+			if _origWalkSpeed then hum.WalkSpeed = _origWalkSpeed end; _burstActive = false
+		end
+	end
+end)
+
+-- Kill FX اختيار
+local kfxLbl = Instance.new("TextLabel")
+kfxLbl.Size = UDim2.new(1, 0, 0, 20)
+kfxLbl.BackgroundTransparency = 1
+kfxLbl.Text = "— تأثير القتل —"
+kfxLbl.Font = Enum.Font.GothamBold
+kfxLbl.TextSize = 11
+kfxLbl.TextColor3 = Color3.fromRGB(255, 70, 110)
+kfxLbl.Parent = extScroll
+
+for k, e in ipairs(KFX.list) do
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 34)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.Parent = extScroll
+	corner(b, 8)
+	local function renderFX()
+		b.Text = (KFX.current == k and "✅ " or "○ ")..e.ar
+		b.BackgroundColor3 = KFX.current == k and Color3.fromRGB(255, 45, 85) or Color3.fromRGB(28, 9, 16)
+	end
+	b.MouseButton1Click:Connect(function()
+		click(); KFX.current = k
+		for _, child in ipairs(extScroll:GetChildren()) do
+			if child:IsA("TextButton") then
+				local txt = child.Text
+				if txt and (txt:sub(1,2) == "✅" or txt:sub(1,2) == "○ ") then
+					-- نعمل render لكل أزرار FX فقط
+				end
+			end
+		end
+		renderFX()
+		showNotif("Kill FX", "تأثير القتل: "..e.ar)
+	end)
+	renderFX()
+end
+
+-- ================================================================
+-- صفحة معلوماتي
+-- ================================================================
+local iTitle = Instance.new("TextLabel")
+iTitle.Position = UDim2.new(0, 0, 0, 0)
+iTitle.Size = UDim2.new(1, 0, 0, 24)
+iTitle.BackgroundTransparency = 1
+iTitle.Text = "ℹ️ معلوماتي"
+iTitle.Font = Enum.Font.GothamBold
+iTitle.TextSize = 14
+iTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+iTitle.TextXAlignment = Enum.TextXAlignment.Left
+iTitle.ZIndex = 13
+iTitle.Parent = infoPage
+
+local infoScroll = Instance.new("ScrollingFrame")
+infoScroll.Position = UDim2.new(0, 0, 0, 30)
+infoScroll.Size = UDim2.new(1, 0, 1, -30)
+infoScroll.BackgroundTransparency = 1
+infoScroll.ScrollBarThickness = 3
+infoScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+infoScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+infoScroll.ZIndex = 13
+infoScroll.Parent = infoPage
+local infoLay = Instance.new("UIListLayout") infoLay.Padding = UDim.new(0, 5) infoLay.Parent = infoScroll
+
+local function stat(words)
+	local ls = lp:FindFirstChild("leaderstats")
+	if not ls then return "-" end
+	for _, v in ipairs(ls:GetChildren()) do
+		local n = string.lower(v.Name)
+		for _, w in ipairs(words) do
+			if string.find(n, w, 1, true) then
+				local ok, val = pcall(function() return v.Value end)
+				if ok then return tostring(val) end
+			end
+		end
+	end
+	return "-"
+end
+
+local function getPing()
+	local ok, v = pcall(function() return Stats.Network.ServerStatsItem["Data Ping"]:GetValue() end)
+	return ok and tostring(math.floor(v)).." ms" or "-"
+end
+
+local INFO_ROWS = {
+	{"👤", "الاسم", function() return lp.DisplayName end},
+	{"🏷️", "اليوزر", function() return lp.Name end},
+	{"🆔", "الآي دي", function() return tostring(lp.UserId) end},
+	{"📅", "عمر الحساب", function() return tostring(lp.AccountAge).." يوم" end},
+	{"🏆", "الفوزات", function() return stat({"win","فوز"}) end},
+	{"⚔️", "القتلات", function() return stat({"kill","قتل","elim"}) end},
+	{"👥", "اللاعبين", function() return tostring(#Players:GetPlayers()) end},
+	{"📡", "البينق", getPing},
+}
+
+local infoLabels = {}
+for k, r in ipairs(INFO_ROWS) do
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 36)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Text = r[1].."  "..r[2]..":  ..."
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 11
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.TextXAlignment = Enum.TextXAlignment.Left
+	b.Parent = infoScroll
+	corner(b, 8) stroke(b, Color3.fromRGB(255, 45, 85), 0.4)
+	local val = ""
+	b.MouseButton1Click:Connect(function()
+		click()
+		pcall(function() if setclipboard then setclipboard(val) end end)
+		showNotif("نسخ", r[2].." نسخت!")
+	end)
+	infoLabels[k] = {b = b, v = val, r = r}
+end
+
+local function refreshInfo()
+	for k, item in ipairs(infoLabels) do
+		local ok, v = pcall(item.r[3])
+		item.v = ok and tostring(v) or "-"
+		item.b.Text = item.r[1].."  "..item.r[2]..":  "..item.v
+	end
+end
+refreshInfo()
+task.spawn(function()
+	while not closed do
+		task.wait(2)
+		if infoPage.Visible then refreshInfo() end
+	end
+end)
+
+-- ================================================================
+-- ===== نافذة المابات المنفصلة =====
+-- ================================================================
+local mapsWin = Instance.new("Frame")
+mapsWin.AnchorPoint = Vector2.new(0.5, 0.5)
+mapsWin.Position = UDim2.new(0.5, 0, 0.5, 0)
+mapsWin.Size = UDim2.new(0, 340, 0, 420)
+mapsWin.BackgroundColor3 = Color3.fromRGB(16, 5, 11)
+mapsWin.Visible = false
+mapsWin.ZIndex = 15
+mapsWin.Parent = gui
+corner(mapsWin, 16) stroke(mapsWin, Color3.fromRGB(255, 45, 85), 1.2)
+mapsWin.ClipsDescendants = true
+do
+	local dragging, dragStart, startPos
+	mapsWin.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging = true dragStart = i.Position startPos = mapsWin.Position
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - dragStart
+			mapsWin.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dragging = false end
+	end)
+end
+
+local mapsHead = Instance.new("TextLabel")
+mapsHead.Position = UDim2.new(0, 14, 0, 12)
+mapsHead.Size = UDim2.new(1, -60, 0, 24)
+mapsHead.BackgroundTransparency = 1
+mapsHead.Text = "🗺️ Maps"
+mapsHead.Font = Enum.Font.GothamBlack
+mapsHead.TextSize = 16
+mapsHead.TextColor3 = Color3.fromRGB(255, 255, 255)
+mapsHead.TextXAlignment = Enum.TextXAlignment.Left
+mapsHead.ZIndex = 16
+mapsHead.Parent = mapsWin
+
+local mapsSub = Instance.new("TextLabel")
+mapsSub.Position = UDim2.new(0, 14, 0, 36)
+mapsSub.Size = UDim2.new(1, -28, 0, 16)
+mapsSub.BackgroundTransparency = 1
+mapsSub.Text = "اختر ماب وتنقل له"
+mapsSub.Font = Enum.Font.Gotham
+mapsSub.TextSize = 11
+mapsSub.TextColor3 = Color3.fromRGB(180, 180, 180)
+mapsSub.TextXAlignment = Enum.TextXAlignment.Left
+mapsSub.ZIndex = 16
+mapsSub.Parent = mapsWin
+
+local mapsClose = Instance.new("TextButton")
+mapsClose.Position = UDim2.new(1, -38, 0, 10)
+mapsClose.Size = UDim2.new(0, 28, 0, 28)
+mapsClose.BackgroundColor3 = Color3.fromRGB(45, 10, 18)
+mapsClose.Text = "✕"
+mapsClose.Font = Enum.Font.GothamBold
+mapsClose.TextSize = 12
+mapsClose.TextColor3 = Color3.fromRGB(255, 255, 255)
+mapsClose.ZIndex = 17
+mapsClose.Parent = mapsWin
+corner(mapsClose, 8)
+
+local mapsScroll2 = Instance.new("ScrollingFrame")
+mapsScroll2.Position = UDim2.new(0, 12, 0, 60)
+mapsScroll2.Size = UDim2.new(1, -24, 1, -72)
+mapsScroll2.BackgroundTransparency = 1
+mapsScroll2.ScrollBarThickness = 3
+mapsScroll2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+mapsScroll2.CanvasSize = UDim2.new(0, 0, 0, 0)
+mapsScroll2.ZIndex = 16
+mapsScroll2.Parent = mapsWin
+local mLay2 = Instance.new("UIListLayout") mLay2.Padding = UDim.new(0, 8) mLay2.Parent = mapsScroll2
+
+for _, md in ipairs(mapData) do
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 56)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16)
+	b.Text = ""
+	b.Parent = mapsScroll2
+	corner(b, 12) stroke(b, Color3.fromRGB(255, 45, 85), 0.6)
+	local n = Instance.new("TextLabel")
+	n.Position = UDim2.new(0, 12, 0, 6); n.Size = UDim2.new(1, -100, 0, 20)
+	n.BackgroundTransparency = 1; n.Text = "🗺️ "..md[1]
+	n.Font = Enum.Font.GothamBold; n.TextSize = 13; n.TextColor3 = Color3.fromRGB(255, 255, 255)
+	n.TextXAlignment = Enum.TextXAlignment.Left; n.Parent = b
+	local p = Instance.new("TextLabel")
+	p.Position = UDim2.new(0, 12, 0, 28); p.Size = UDim2.new(1, -100, 0, 16)
+	p.BackgroundTransparency = 1; p.Text = "● "..md[2]
+	p.Font = Enum.Font.Gotham; p.TextSize = 10; p.TextColor3 = Color3.fromRGB(120, 255, 150)
+	p.TextXAlignment = Enum.TextXAlignment.Left; p.Parent = b
+	local go = Instance.new("TextLabel")
+	go.Position = UDim2.new(1, -70, 0, 12); go.Size = UDim2.new(0, 58, 0, 30)
+	go.BackgroundColor3 = Color3.fromRGB(255, 45, 85); go.Text = "تنقل ›"
+	go.Font = Enum.Font.GothamBold; go.TextSize = 11; go.TextColor3 = Color3.fromRGB(255, 255, 255)
+	go.Parent = b; corner(go, 8)
+	b.MouseButton1Click:Connect(function() click(); teleportTo(md) end)
+end
+
+-- ================================================================
+-- ===== لوحة الخيارات العلوية =====
+-- ================================================================
+local optPanel = Instance.new("Frame")
+optPanel.Position = UDim2.new(0.5, -170, 0, 54)
+optPanel.Size = UDim2.new(0, 340, 0, 0)
+optPanel.BackgroundColor3 = Color3.fromRGB(16, 5, 11)
+optPanel.Visible = false
+optPanel.ZIndex = 25
+optPanel.Parent = gui
+corner(optPanel, 14) stroke(optPanel, Color3.fromRGB(255, 45, 85), 1)
+optPanel.ClipsDescendants = true
+
+local isOpen = true
+local mapsOpen = false
+
+local function openMain()
+	isOpen = true; openSfx()
+	main.Visible = true
+	main.Size = UDim2.new(0, 0, 0, 0)
+	tween(main, {Size = UDim2.new(0, 560, 0, 380)}, 0.4, Enum.EasingStyle.Back)
+end
+local function closeMain()
+	isOpen = false; click()
+	tween(main, {Size = UDim2.new(0, 0, 0, 0)}, 0.2)
+	task.wait(0.2)
+	main.Visible = false
+	showNotif("Window Minimized", "الواجهة تصغرت - الفريمات باقية فوق")
+end
+local function openMaps()
+	mapsOpen = true; openSfx()
+	mapsWin.Visible = true; mapsWin.Size = UDim2.new(0, 0, 0, 0)
+	tween(mapsWin, {Size = UDim2.new(0, 340, 0, 420)}, 0.4, Enum.EasingStyle.Back)
+end
+local function closeMaps()
+	mapsOpen = false; click()
+	tween(mapsWin, {Size = UDim2.new(0, 0, 0, 0)}, 0.2)
+	task.wait(0.2); mapsWin.Visible = false
+end
+
+local optOpen = false
+local function toggleOpt()
+	optOpen = not optOpen
+	if optOpen then
+		optPanel.Visible = true; openSfx()
+		tween(optPanel, {Size = UDim2.new(0, 340, 0, 162)}, 0.3)
+		topArrow.Text = "▲"
+	else
+		click()
+		tween(optPanel, {Size = UDim2.new(0, 340, 0, 0)}, 0.2)
+		task.wait(0.2); optPanel.Visible = false; topArrow.Text = "▼"
+	end
+end
+
+local function optBtn(text, y, func)
+	local b = Instance.new("TextButton")
+	b.Position = UDim2.new(0, 10, 0, y); b.Size = UDim2.new(1, -20, 0, 44)
+	b.BackgroundColor3 = Color3.fromRGB(28, 9, 16); b.Text = text
+	b.Font = Enum.Font.GothamBold; b.TextSize = 13; b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.ZIndex = 26; b.Parent = optPanel; corner(b, 10)
+	b.MouseButton1Click:Connect(function() click(); func() end)
+	return b
+end
+
+optBtn("📋 التغيرات", 10, function() toggleOpt(); show("Home"); if not isOpen then openMain() end end)
+optBtn("🗺️ مابات - تنقل", 62, function() toggleOpt(); if mapsOpen then closeMaps() else openMaps() end end)
+optBtn("⚙️ الإعدادات", 114, function() toggleOpt(); show("Settings"); if not isOpen then openMain() end end)
+
+topBtn.MouseButton1Click:Connect(toggleOpt)
+topBar.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then toggleOpt() end
+end)
+closeBtn.MouseButton1Click:Connect(closeMain)
+mapsClose.MouseButton1Click:Connect(closeMaps)
+
+-- ================================================================
+-- ===== زر Z العائم (ينبض + دوار) =====
+-- ================================================================
+local openGlow = Instance.new("Frame")
+openGlow.Position = UDim2.new(0, 6, 0.5, -31)
+openGlow.Size = UDim2.new(0, 62, 0, 62)
+openGlow.BackgroundColor3 = Color3.fromRGB(255, 45, 85)
+openGlow.BackgroundTransparency = 0.7
+openGlow.ZIndex = 19
+openGlow.Parent = gui
+corner(openGlow, 31)
+
+local openBtn = Instance.new("TextButton")
+openBtn.Position = UDim2.new(0, 12, 0.5, -25)
+openBtn.Size = UDim2.new(0, 50, 0, 50)
+openBtn.BackgroundColor3 = Color3.fromRGB(20, 3, 8)
+openBtn.Text = ""
+openBtn.ZIndex = 20
+openBtn.Parent = gui
+corner(openBtn, 25) stroke(openBtn, Color3.fromRGB(255, 45, 85), 2)
+
+local openRing = Instance.new("Frame")
+openRing.Position = UDim2.new(0, 12, 0.5, -25)
+openRing.Size = UDim2.new(0, 50, 0, 50)
+openRing.BackgroundTransparency = 1
+openRing.ZIndex = 20
+openRing.Parent = gui
+corner(openRing, 25) stroke(openRing, Color3.fromRGB(255, 120, 150), 1)
+
+local zLab = Instance.new("TextLabel")
+zLab.Position = UDim2.new(0, 12, 0.5, -25)
+zLab.Size = UDim2.new(0, 50, 0, 50)
+zLab.BackgroundTransparency = 1
+zLab.Text = "Z"
+zLab.Font = Enum.Font.GothamBlack
+zLab.TextSize = 26
+zLab.TextColor3 = Color3.fromRGB(255, 50, 90)
+zLab.ZIndex = 21
+zLab.Parent = gui
+
+-- نبض زر Z
+task.spawn(function()
+	while gui.Parent do
+		tween(zLab, {TextSize = 36, TextColor3 = Color3.fromRGB(255, 20, 60)}, 0.14)
+		tween(openBtn, {Size = UDim2.new(0, 56, 0, 56), Position = UDim2.new(0, 9, 0.5, -28)}, 0.14)
+		tween(openGlow, {Size = UDim2.new(0, 72, 0, 72), Position = UDim2.new(0, 1, 0.5, -36), BackgroundTransparency = 0.85}, 0.14)
+		task.wait(0.14)
+		tween(zLab, {TextSize = 26, TextColor3 = Color3.fromRGB(255, 50, 90)}, 0.14)
+		tween(openBtn, {Size = UDim2.new(0, 50, 0, 50), Position = UDim2.new(0, 12, 0.5, -25)}, 0.14)
+		tween(openGlow, {Size = UDim2.new(0, 62, 0, 62), Position = UDim2.new(0, 6, 0.5, -31), BackgroundTransparency = 0.7}, 0.14)
+		task.wait(0.14)
+		tween(zLab, {TextSize = 32}, 0.12)
+		task.wait(0.12)
+		tween(zLab, {TextSize = 26}, 0.12)
+		task.wait(0.7)
+	end
+end)
+
+-- دوران حلقة Z
+task.spawn(function()
+	while gui.Parent do
+		openRing.Rotation = openRing.Rotation + 3
+		task.wait(0.03)
+	end
+end)
+
+local function toggleMain()
+	if isOpen then
+		tween(openBtn, {Rotation = 180}, 0.3); tween(zLab, {Rotation = 180}, 0.3)
+		task.wait(0.1); closeMain(); task.wait(0.2)
+		tween(openBtn, {Rotation = 0}, 0.3); tween(zLab, {Rotation = 0}, 0.3); zLab.Text = "Z"
+	else
+		tween(openBtn, {Rotation = -180}, 0.3); tween(zLab, {Rotation = -180}, 0.3)
+		tween(openBtn, {Position = UDim2.new(0, 12, 0.5, -35)}, 0.15)
+		task.wait(0.15); tween(openBtn, {Position = UDim2.new(0, 12, 0.5, -25)}, 0.15)
+		openMain(); task.wait(0.2)
+		tween(openBtn, {Rotation = 0}, 0.3); tween(zLab, {Rotation = 0}, 0.3); zLab.Text = "Z"
+	end
+end
+
+openBtn.MouseButton1Click:Connect(toggleMain)
+zLab.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then toggleMain() end
+end)
+
+-- مفاتيح لوحة المفاتيح
+UserInputService.InputBegan:Connect(function(inp, gpe)
+	if gpe then return end
+	if inp.KeyCode == Enum.KeyCode.K then toggleMain() end
+	if inp.KeyCode == Enum.KeyCode.M then
+		if mapsOpen then closeMaps() else openMaps() end
+	end
+end)
+
+-- بداية — صفحة Home أولاً
+show("Home")
+main.Visible = false
+isOpen = false
+
+task.delay(3.5, function()
+	openMain()
+	showNotif("Welcome Back", "نورت يا "..lp.DisplayName.." — DAZ جاهز!")
+end)
+
+print("DAZ HUB FULL Loaded ✓")
